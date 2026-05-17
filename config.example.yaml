@@ -1,0 +1,45 @@
+# api-ping 配置文件示例
+# 复制为 config.yaml 并修改
+
+apis:
+  - name: "GitHub API"
+    url: "https://api.github.com"
+    expected_status: 200
+    timeout: 10
+
+  - name: "httpbin GET"
+    url: "https://httpbin.org/get"
+    expected_status: 200
+    timeout: 10
+
+  - name: "httpbin POST"
+    url: "https://httpbin.org/post"
+    method: POST
+    expected_status: 200
+    timeout: 10
+    body:
+      test: true
+
+  - name: "Google"
+    url: "https://www.google.com"
+    expected_status: 200
+    timeout: 5
+
+  - name: "超时测试"
+    url: "https://httpbin.org/delay/5"
+    expected_status: 200
+    timeout: 3
+
+  - name: "404 测试"
+    url: "https://httpbin.org/status/404"
+    expected_status: 404
+    timeout: 10
+
+  # 带自定义 Header 的示例
+  # - name: "内部 API"
+  #   url: "https://api.internal.com/health"
+  #   expected_status: 200
+  #   timeout: 5
+  #   headers:
+  #     Authorization: "Bearer your-token"
+  #     X-Custom-Header: "value"
